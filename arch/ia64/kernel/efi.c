@@ -33,6 +33,7 @@
 #include <linux/efi.h>
 #include <linux/kexec.h>
 #include <linux/mm.h>
+#include <linux/sysfs.h>
 
 #include <asm/efi.h>
 #include <asm/io.h>
@@ -1353,11 +1354,11 @@ vmcore_find_descriptor_size (unsigned long address)
 }
 #endif
 
-char *efi_systab_show_arch(char *str)
+int efi_systab_show_arch(int offset, char *buf)
 {
 	if (mps_phys != EFI_INVALID_TABLE_ADDR)
-		str += sprintf(str, "MPS=0x%lx\n", mps_phys);
+		offset += sysfs_emit_at(buf, offset, "MPS=0x%lx\n", mps_phys);
 	if (hcdp_phys != EFI_INVALID_TABLE_ADDR)
-		str += sprintf(str, "HCDP=0x%lx\n", hcdp_phys);
-	return str;
+		offset += sysfs_emit_at(buf, offset, "HCDP=0x%lx\n", hcdp_phys);
+	return offset;
 }
