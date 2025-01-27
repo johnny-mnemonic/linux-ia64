@@ -145,6 +145,9 @@ static ssize_t systab_show(struct kobject *kobj,
 	if (efi.smbios != EFI_INVALID_TABLE_ADDR)
 		offset += sysfs_emit_at(buf, offset, "SMBIOS=0x%lx\n", efi.smbios);
 
+	if (IS_ENABLED(CONFIG_IA64))
+		offset = efi_systab_show_arch(offset, buf);
+
 	return offset;
 }
 
