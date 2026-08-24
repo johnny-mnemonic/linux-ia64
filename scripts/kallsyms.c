@@ -5,7 +5,7 @@
  * This software may be used and distributed according to the terms
  * of the GNU General Public License, incorporated herein by reference.
  *
- * Usage: kallsyms [--all-symbols] [--pc-relative] [--sysmap=out.map] in out.bin > out.S
+ * Usage: kallsyms [--all-symbols] [--base-relative] [--sysmap=out.map] in out.bin > out.S
  *        kallsyms --sysmap=out.map in
  *
  *      in is vmlinux; an empty file stands for the first link, which has no
@@ -64,7 +64,7 @@ static struct addr_range text_ranges[] = {
 static struct sym_entry **table;
 static unsigned int table_size, table_cnt;
 static int all_symbols;
-static int pc_relative;
+static int base_relative;
 
 /* A dynamic array of symbols, encoded by symbol index. */
 struct sym_arr {
@@ -113,7 +113,7 @@ static void sym_arr_free(struct sym_arr *arr)
 
 static void usage(void)
 {
-	fprintf(stderr, "Usage: kallsyms [--all-symbols] [--pc-relative] [--sysmap=out.map]\n"
+	fprintf(stderr, "Usage: kallsyms [--all-symbols] [--base-relative] [--sysmap=out.map]\n"
 			"                in out.bin > out.S\n"
 			"       kallsyms --sysmap=out.map vmlinux\n");
 	exit(1);
@@ -321,6 +321,15 @@ static void output_label(const char *label)
 	printf("%s:\n", label);
 }
 
+/* Provide proper symbols relocatability by their '_text' relativeness. */
+static void output_address(unsigned long long addr)
+{
+	if (_text <= addr)
+		printf("\tPTR\t_text + %#llx\n", addr - _text);
+	else
+		printf("\tPTR\t_text - %#llx\n", _text - addr);
+}
+
 static long bin_pos(FILE *file)
 {
 	const long pos = ftell(file);
@@ -493,37 +502,42 @@ static void write_src(FILE *out_bin_file, const char *out_bin_name)
 		printf("\t.short\t%d\n", best_idx[i]);
 	printf("\n");
 
-	output_label("kallsyms_offsets");
+	if (!base_relative)
+		output_label("kallsyms_addresses");
+	else
+		output_label("kallsyms_offsets");
 
 	for (i = 0; i < table_cnt; i++) {
-		/*
-		 * Use the offset relative to the lowest value
-		 * encountered of all relative symbols, and emit
-		 * non-relocatable fixed offsets that will be fixed
-		 * up at runtime.
-		 */
+		if (base_relative) {
+			/*
+			 * Use the offset relative to the lowest value
+			 * encountered of all relative symbols, and emit
+			 * non-relocatable fixed offsets that will be fixed
+			 * up at runtime.
+			 */
 
-		long long offset;
+			long long offset;
 
-		offset = table[i]->addr - relative_base;
-		if (offset < 0 || offset > UINT_MAX) {
-			fprintf(stderr, "kallsyms failure: "
-				"relative symbol value %#llx out of range\n",
-				table[i]->addr);
-			exit(EXIT_FAILURE);
+			offset = table[i]->addr - relative_base;
+			if (offset < 0 || offset > UINT_MAX) {
+				fprintf(stderr, "kallsyms failure: "
+					"relative symbol value %#llx out of range\n",
+					table[i]->addr);
+				exit(EXIT_FAILURE);
+			}
+			printf("\t.long\t%#x\t/* %s */\n", (int)offset, table[i]->sym);
+		} else {
+			output_address(table[i]->addr);
 		}
-		printf("\t.long\t%#x\t/* %s */\n", (int)offset, table[i]->sym);
 	}
 	printf(".size kallsyms_offsets, . - kallsyms_offsets\n");
 	printf("\n");
 
-	output_label("kallsyms_relative_base");
-	/* Provide proper symbols relocatability by their '_text' relativeness. */
-	if (_text <= relative_base)
-		printf("\tPTR\t_text + %#llx\n", relative_base - _text);
-	else
-		printf("\tPTR\t_text - %#llx\n", _text - relative_base);
-	printf("\n");
+	if (base_relative) {
+		output_label("kallsyms_relative_base");
+		output_address(relative_base);
+		printf("\n");
+	}
 
 	sort_symbols_by_name();
 	output_label("kallsyms_seqs_of_names");
@@ -861,6 +875,7 @@ int main(int argc, char **argv)
 	while (1) {
 		static const struct option long_options[] = {
 			{"all-symbols",     no_argument, &all_symbols,     1},
+			{"base-relative",   no_argument, &base_relative,   1},
 			{"sysmap",    required_argument, NULL,           's'},
 			{},
 		};
@@ -910,7 +925,8 @@ int main(int argc, char **argv)
 	}
 	shrink_table();
 	sort_symbols();
-	record_relative_base();
+	if (base_relative)
+		record_relative_base();
 	optimize_token_table();
 	write_src(out_bin_file, out_bin_name);
 
