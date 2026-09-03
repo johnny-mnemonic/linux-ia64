@@ -418,6 +418,7 @@ static void write_src(FILE *out_bin_file, const char *out_bin_name)
 	unsigned int i, off;
 	unsigned int best_idx[256];
 	unsigned int *markers, markers_cnt;
+	const char *addr_label;
 	long bin_start;
 	char buf[KSYM_NAME_LEN];
 
@@ -513,10 +514,8 @@ static void write_src(FILE *out_bin_file, const char *out_bin_name)
 		printf("\t.short\t%d\n", best_idx[i]);
 	printf("\n");
 
-	if (!base_relative)
-		output_label("kallsyms_addresses");
-	else
-		output_label("kallsyms_offsets");
+	addr_label = base_relative ? "kallsyms_offsets" : "kallsyms_addresses";
+	output_label(addr_label);
 
 	for (i = 0; i < table_cnt; i++) {
 		if (base_relative) {
@@ -541,7 +540,7 @@ static void write_src(FILE *out_bin_file, const char *out_bin_name)
 			output_address(table[i]->addr);
 		}
 	}
-	printf(".size kallsyms_offsets, . - kallsyms_offsets\n");
+	printf(".size %s, . - %s\n", addr_label, addr_label);
 	printf("\n");
 
 	if (base_relative) {
