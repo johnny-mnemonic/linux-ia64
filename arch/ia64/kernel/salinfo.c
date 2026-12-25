@@ -283,7 +283,7 @@ salinfo_event_open(struct inode *inode, struct file *file)
 }
 
 static ssize_t
-salinfo_event_read(struct file *file, char __user *buffer, size_t count, loff_t *ppos)
+salinfo_event_read(struct file *file, char *buffer, size_t count, loff_t *ppos)
 {
 	struct salinfo_data *data = pde_data(file_inode(file));
 	char cmd[32];
@@ -328,15 +328,14 @@ retry:
 	size = strlen(cmd);
 	if (size > count)
 		size = count;
-	if (copy_to_user(buffer, cmd, size))
-		return -EFAULT;
+	memcpy(buffer, cmd, size);
 
 	return size;
 }
 
 static const struct proc_ops salinfo_event_proc_ops = {
 	.proc_open	= salinfo_event_open,
-	.proc_read	= salinfo_event_read,
+	.proc_read_buf	= salinfo_event_read,
 	.proc_lseek	= noop_llseek,
 };
 
@@ -434,7 +433,7 @@ retry:
 }
 
 static ssize_t
-salinfo_log_read(struct file *file, char __user *buffer, size_t count, loff_t *ppos)
+salinfo_log_read(struct file *file, char *buffer, size_t count, loff_t *ppos)
 {
 	struct salinfo_data *data = pde_data(file_inode(file));
 	u8 *buf;
@@ -450,7 +449,7 @@ salinfo_log_read(struct file *file, char __user *buffer, size_t count, loff_t *p
 		buf = NULL;
 		bufsize = 0;
 	}
-	return simple_read_from_buffer(buffer, count, ppos, buf, bufsize);
+	return memory_read_from_buffer(buffer, count, ppos, buf, bufsize);
 }
 
 static long
@@ -495,27 +494,20 @@ salinfo_log_clear(struct salinfo_data *data, int cpu)
 }
 
 static ssize_t
-salinfo_log_write(struct file *file, const char __user *buffer, size_t count, loff_t *ppos)
+salinfo_log_write(struct file *file, char *buffer, size_t count, loff_t *ppos)
 {
 	struct salinfo_data *data = pde_data(file_inode(file));
-	char cmd[32];
-	size_t size;
 	u32 offset;
 	int cpu;
 
-	size = sizeof(cmd);
-	if (count < size)
-		size = count;
-	if (copy_from_user(cmd, buffer, size))
-		return -EFAULT;
-
-	if (sscanf(cmd, "read %d", &cpu) == 1) {
+	/* procfs hands us a NUL-terminated kernel copy of the write */
+	if (sscanf(buffer, "read %d", &cpu) == 1) {
 		salinfo_log_new_read(cpu, data);
-	} else if (sscanf(cmd, "clear %d", &cpu) == 1) {
+	} else if (sscanf(buffer, "clear %d", &cpu) == 1) {
 		int ret;
 		if ((ret = salinfo_log_clear(data, cpu)))
 			count = ret;
-	} else if (sscanf(cmd, "oemdata %d %d", &cpu, &offset) == 2) {
+	} else if (sscanf(buffer, "oemdata %d %d", &cpu, &offset) == 2) {
 		if (data->state != STATE_LOG_RECORD && data->state != STATE_OEMDATA)
 			return -EINVAL;
 		if (offset > data->log_size - sizeof(efi_guid_t))
@@ -538,10 +530,11 @@ salinfo_log_write(struct file *file, const char __user *buffer, size_t count, lo
 }
 
 static const struct proc_ops salinfo_data_proc_ops = {
+	.proc_flags	= PROC_ENTRY_FULL_READS,
 	.proc_open	= salinfo_log_open,
 	.proc_release	= salinfo_log_release,
-	.proc_read	= salinfo_log_read,
-	.proc_write	= salinfo_log_write,
+	.proc_read_buf	= salinfo_log_read,
+	.proc_write_buf	= salinfo_log_write,
 	.proc_lseek	= default_llseek,
 };
 
