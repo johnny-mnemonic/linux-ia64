@@ -13,7 +13,7 @@
  */
 #include <asm-generic/int-ll64.h>
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 # define __IA64_UL(x)		(x)
 # define __IA64_UL_CONST(x)	x
 #else

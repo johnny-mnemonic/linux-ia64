@@ -22,7 +22,7 @@
 #define ia64_rid(ctx,addr)	(((ctx) << 3) | (addr >> 61))
 
 # include <asm/page.h>
-# ifndef __ASSEMBLY__
+# ifndef __ASSEMBLER__
 
 #include <linux/compiler.h>
 #include <linux/percpu.h>
@@ -190,5 +190,5 @@ activate_mm (struct mm_struct *prev, struct mm_struct *next)
 
 #include <asm-generic/mmu_context.h>
 
-# endif /* ! __ASSEMBLY__ */
+# endif /* ! __ASSEMBLER__ */
 #endif /* _ASM_IA64_MMU_CONTEXT_H */

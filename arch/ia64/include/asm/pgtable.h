@@ -148,7 +148,7 @@
 #define PAGE_KERNEL_UC	__pgprot(__DIRTY_BITS  | _PAGE_PL_0 | _PAGE_AR_RWX | \
 				 _PAGE_MA_UC)
 
-# ifndef __ASSEMBLY__
+# ifndef __ASSEMBLER__
 
 #include <linux/sched/mm.h>	/* for mm_struct */
 #include <linux/bitops.h>
@@ -492,7 +492,7 @@ static inline pte_t pte_swp_clear_exclusive(pte_t pte)
 	__changed;							\
 })
 #endif
-# endif /* !__ASSEMBLY__ */
+# endif /* !__ASSEMBLER__ */
 
 /*
  * Identity-mapped regions use a large page size.  We'll call such large pages

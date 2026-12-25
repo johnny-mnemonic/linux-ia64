@@ -5,7 +5,7 @@
 #ifdef CONFIG_FUNCTION_TRACER
 #define MCOUNT_INSN_SIZE        32 /* sizeof mcount call */
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 extern void _mcount(unsigned long pfs, unsigned long r1, unsigned long b0, unsigned long r0);
 #define mcount _mcount
 

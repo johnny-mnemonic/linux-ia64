@@ -43,7 +43,7 @@
 # define HAVE_ARCH_HUGETLB_UNMAPPED_AREA
 #endif /* CONFIG_HUGETLB_PAGE */
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 # define __pa(x)		((x) - PAGE_OFFSET)
 # define __va(x)		((x) + PAGE_OFFSET)
 #else /* !__ASSEMBLY */
@@ -117,7 +117,7 @@ extern unsigned int hpage_shift;
 
 #include <asm-generic/getorder.h>
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 
 #ifdef STRICT_MM_TYPECHECKS
   /*
@@ -148,7 +148,7 @@ extern unsigned int hpage_shift;
   /*
    * .. while these make it easier on the compiler
    */
-# ifndef __ASSEMBLY__
+# ifndef __ASSEMBLER__
     typedef unsigned long pte_t;
     typedef unsigned long pmd_t;
     typedef unsigned long pgd_t;

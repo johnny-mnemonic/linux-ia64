@@ -15,7 +15,7 @@
 #define __ARCH_WANT_NEW_STAT
 #define __ARCH_WANT_SYS_UTIME
 
-#if !defined(__ASSEMBLY__) && !defined(ASSEMBLER)
+#if !defined(__ASSEMBLER__)
 
 #include <linux/types.h>
 #include <linux/linkage.h>
@@ -34,5 +34,5 @@ asmlinkage unsigned long sys_mmap2(
 struct pt_regs;
 asmlinkage long sys_ia64_pipe(void);
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 #endif /* _ASM_IA64_UNISTD_H */

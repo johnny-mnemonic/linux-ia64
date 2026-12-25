@@ -95,7 +95,7 @@
 
 #define PAL_MC_ERROR_INJECT	276	/* Injects processor error or returns injection capabilities */
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 #include <linux/types.h>
 #include <asm/fpu.h>
@@ -1822,6 +1822,6 @@ ia64_pal_cache_shared_info(u64 level,
 
 	return iprv.status;
 }
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* _ASM_IA64_PAL_H */

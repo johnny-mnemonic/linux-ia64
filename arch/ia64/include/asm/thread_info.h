@@ -14,7 +14,7 @@
 
 #define THREAD_SIZE			KERNEL_STACK_SIZE
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /*
  * On IA-64, we want to keep the task structure and kernel stack together, so they can be

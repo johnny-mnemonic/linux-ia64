@@ -7,9 +7,9 @@
  *	David Mosberger-Tang <davidm@hpl.hp.com>
  */
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 # define THIS_CPU(var)	(var)  /* use this to mark accesses to per-CPU variables... */
-#else /* !__ASSEMBLY__ */
+#else /* !__ASSEMBLER__ */
 
 
 #include <linux/threads.h>
@@ -48,6 +48,6 @@ extern void *per_cpu_init(void);
 /* Equal to __per_cpu_offset[smp_processor_id()], but faster to access: */
 DECLARE_PER_CPU(unsigned long, local_per_cpu_offset);
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 
 #endif /* _ASM_IA64_PERCPU_H */

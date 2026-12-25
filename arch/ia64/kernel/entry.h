@@ -10,7 +10,7 @@
 #define PRED_SYSCALL		4 /* inside a system call? */
 #define PRED_NON_SYSCALL	5 /* complement of PRED_SYSCALL */
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 # define PASTE2(x,y)	x##y
 # define PASTE(x,y)	PASTE2(x,y)
 

@@ -65,7 +65,7 @@
  */
 #define IA64_NSEC_PER_CYC_SHIFT	30
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 #include <linux/cache.h>
 #include <linux/compiler.h>
@@ -662,6 +662,6 @@ enum idle_boot_override {IDLE_NO_OVERRIDE=0, IDLE_HALT, IDLE_FORCE_MWAIT,
 
 void default_idle(void);
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 
 #endif /* _ASM_IA64_PROCESSOR_H */
