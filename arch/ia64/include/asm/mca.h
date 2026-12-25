@@ -12,7 +12,7 @@
 #ifndef _ASM_IA64_MCA_H
 #define _ASM_IA64_MCA_H
 
-#if !defined(__ASSEMBLY__)
+#if !defined(__ASSEMBLER__)
 
 #include <linux/percpu.h>
 #include <linux/threads.h>
@@ -168,7 +168,7 @@ struct ia64_mca_notify_die {
 
 DECLARE_PER_CPU(u64, ia64_mca_pal_base);
 
-#else	/* __ASSEMBLY__ */
+#else	/* __ASSEMBLER__ */
 
 #define IA64_MCA_CORRECTED	0x0	/* Error has been corrected by OS_MCA */
 #define IA64_MCA_WARM_BOOT	-1	/* Warm boot of the system need from SAL */
@@ -181,5 +181,5 @@ DECLARE_PER_CPU(u64, ia64_mca_pal_base);
 #define IA64_MCA_SAME_CONTEXT	0x0	/* SAL to return to same context */
 #define IA64_MCA_NEW_CONTEXT	-1	/* SAL to return to new context */
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 #endif /* _ASM_IA64_MCA_H */

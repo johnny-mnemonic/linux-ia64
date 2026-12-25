@@ -9,7 +9,7 @@
 #define _UAPI_ASM_IA64_INTRINSICS_H
 
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 #include <linux/types.h>
 /* include compiler specific intrinsics */

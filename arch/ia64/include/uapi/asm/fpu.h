@@ -53,7 +53,7 @@
 			 | FPSR_S2 (FPSF_DEFAULT | FPSF_TD)		\
 			 | FPSR_S3 (FPSF_DEFAULT | FPSF_TD))
 
-# ifndef __ASSEMBLY__
+# ifndef __ASSEMBLER__
 
 struct ia64_fpreg {
 	union {
@@ -62,6 +62,6 @@ struct ia64_fpreg {
 	} u;
 };
 
-# endif /* __ASSEMBLY__ */
+# endif /* __ASSEMBLER__ */
 
 #endif /* _ASM_IA64_FPU_H */

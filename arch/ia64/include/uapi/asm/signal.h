@@ -80,7 +80,7 @@
 
 #include <asm-generic/signal-defs.h>
 
-# ifndef __ASSEMBLY__
+# ifndef __ASSEMBLER__
 
 #  include <linux/types.h>
 
@@ -94,5 +94,5 @@ typedef struct sigaltstack {
 } stack_t;
 
 
-# endif /* !__ASSEMBLY__ */
+# endif /* !__ASSEMBLER__ */
 #endif /* _UAPI_ASM_IA64_SIGNAL_H */

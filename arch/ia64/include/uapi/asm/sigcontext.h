@@ -17,7 +17,7 @@
 #define IA64_SC_FLAG_IN_SYSCALL		(1 << IA64_SC_FLAG_IN_SYSCALL_BIT)
 #define IA64_SC_FLAG_FPH_VALID		(1 << IA64_SC_FLAG_FPH_VALID_BIT)
 
-# ifndef __ASSEMBLY__
+# ifndef __ASSEMBLER__
 
 /*
  * Note on handling of register backing store: sc_ar_bsp contains the address that would
@@ -67,5 +67,5 @@ struct sigcontext {
 	sigset_t		sc_mask;	/* signal mask to restore after handler returns */
 };
 
-# endif /* __ASSEMBLY__ */
+# endif /* __ASSEMBLER__ */
 #endif /* _ASM_IA64_SIGCONTEXT_H */

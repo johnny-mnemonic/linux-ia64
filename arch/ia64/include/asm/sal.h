@@ -34,7 +34,7 @@
 #define IA64_SAL_PLATFORM_FEATURE_IPI_REDIR_HINT (1<<IA64_SAL_PLATFORM_FEATURE_IPI_REDIR_HINT_BIT)
 #define IA64_SAL_PLATFORM_FEATURE_ITC_DRIFT	  (1<<IA64_SAL_PLATFORM_FEATURE_ITC_DRIFT_BIT)
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 #include <linux/bcd.h>
 #include <linux/spinlock.h>
@@ -914,6 +914,6 @@ struct palo_table {
 #define NPTCG_FROM_PALO			1
 #define NPTCG_FROM_KERNEL_PARAMETER	2
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* _ASM_IA64_SAL_H */

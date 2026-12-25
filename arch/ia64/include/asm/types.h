@@ -17,7 +17,7 @@
 #include <asm-generic/int-ll64.h>
 #include <uapi/asm/types.h>
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 #else
 /*
  * These aren't exported outside the kernel to avoid name space clashes
@@ -28,5 +28,5 @@ struct fnptr {
 	unsigned long gp;
 };
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 #endif /* _ASM_IA64_TYPES_H */

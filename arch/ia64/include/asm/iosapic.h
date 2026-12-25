@@ -50,7 +50,7 @@
 
 #define IOSAPIC_VECTOR_MASK		0xffffff00
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 #define NR_IOSAPICS			256
 
@@ -102,5 +102,5 @@ extern int __init iosapic_register_platform_intr (u32 int_type,
 extern void map_iosapic_to_node (unsigned int, int);
 #endif
 
-# endif /* !__ASSEMBLY__ */
+# endif /* !__ASSEMBLER__ */
 #endif /* __ASM_IA64_IOSAPIC_H */

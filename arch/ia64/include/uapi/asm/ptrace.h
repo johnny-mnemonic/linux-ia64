@@ -59,7 +59,7 @@
 #include <asm/fpu.h>
 
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /*
  * This struct defines the way the registers are saved on system
@@ -219,7 +219,7 @@ struct pt_all_user_regs {
 	struct ia64_fpreg fr[128];
 };
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 
 /* indices to application-registers array in pt_all_user_regs */
 #define PT_AUR_RSC	16
