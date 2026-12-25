@@ -269,23 +269,23 @@ void foo(void)
 
 	/* used by fsys_gettimeofday in arch/ia64/kernel/fsys.S */
 	DEFINE(IA64_VDSO_SEQ_OFFSET,
-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].seq));
+		offsetof (struct vdso_time_data, hres_coarse.seq));
 	DEFINE(IA64_VDSO_CLOCK_MODE_OFFSET,
-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].clock_mode));
+		offsetof (struct vdso_time_data, hres_coarse.clock_mode));
 	DEFINE(IA64_VDSO_CYCLE_LAST_OFFSET,
-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].cycle_last));
+		offsetof (struct vdso_time_data, hres_coarse.cycle_last));
 	DEFINE(IA64_VDSO_MASK_OFFSET,
-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].mask));
+		offsetof (struct vdso_time_data, hres_coarse.mask));
 	DEFINE(IA64_VDSO_MULT_OFFSET,
-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].mult));
+		offsetof (struct vdso_time_data, hres_coarse.mult));
 	DEFINE(IA64_VDSO_SHIFT_OFFSET,
-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].shift));
+		offsetof (struct vdso_time_data, hres_coarse.shift));
 	DEFINE(IA64_VDSO_WALL_TIME_OFFSET,
 		offsetof (struct vdso_time_data,
-			  clock_data[CS_HRES_COARSE].basetime[CLOCK_REALTIME]));
+			  hres_coarse.basetime[CLOCK_REALTIME]));
 	DEFINE(IA64_VDSO_MONO_TIME_OFFSET,
 		offsetof (struct vdso_time_data,
-			  clock_data[CS_HRES_COARSE].basetime[CLOCK_MONOTONIC]));
+			  hres_coarse.basetime[CLOCK_MONOTONIC]));
 	DEFINE(IA64_VDSO_TIMESTAMP_NSEC_OFFSET,
 		offsetof (struct vdso_timestamp, nsec));
 	DEFINE(IA64_VDSO_CLOCKMODE_NONE, VDSO_CLOCKMODE_NONE);
