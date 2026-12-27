@@ -2046,8 +2046,13 @@ static void write_vmlinux_export_c_file(struct module *mod)
 /* See KSYM_FUNC() in include/linux/export-internal.h. */
 #if MOD_FUNC_PLABEL
 #define MOD_FUNC_PREFIX		"P%"
+#define MOD_FUNC_SUFFIX		""
+#elif MOD_FUNC_FPTR
+#define MOD_FUNC_PREFIX		"@fptr("
+#define MOD_FUNC_SUFFIX		")"
 #else
 #define MOD_FUNC_PREFIX		""
+#define MOD_FUNC_SUFFIX		""
 #endif
 
 /* See __KSYM_ALIGN in include/linux/export-internal.h. */
@@ -2091,12 +2096,12 @@ static void add_asm_modinfo(struct buffer *buf, const char *tag,
 
 /* See __KSYM_REF() in include/linux/export-internal.h. */
 static void add_asm_ksym_ref(struct buffer *buf, const char *prefix,
-			     const char *sym)
+			     const char *sym, const char *suffix)
 {
 #if MOD_PREL32_RELOCATIONS
-	buf_printf(buf, "\t.long %s%s - .\n", prefix, sym);
+	buf_printf(buf, "\t.long %s%s&s - .\n", prefix, sym, suffix);
 #else
-	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s%s\n", prefix, sym);
+	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s%s%s\n", prefix, sym, suffix);
 #endif
 }
 
@@ -2115,9 +2120,10 @@ static void add_asm_ksymtab(struct buffer *buf, const struct symbol *sym)
 	buf_printf(buf, "\t.section \"___ksymtab+%s\", \"a\"\n", name);
 	buf_printf(buf, "\t.balign %d\n", KSYM_ALIGN);
 	buf_printf(buf, "__ksymtab_%s:\n", name);
-	add_asm_ksym_ref(buf, sym->is_func ? MOD_FUNC_PREFIX : "", name);
-	add_asm_ksym_ref(buf, "__kstrtab_", name);
-	add_asm_ksym_ref(buf, "__kstrtabns_", name);
+	add_asm_ksym_ref(buf, sym->is_func ? MOD_FUNC_PREFIX : "", name,
+	                 sym->is_func ? MOD_FUNC_SUFFIX : "");
+	add_asm_ksym_ref(buf, "__kstrtab_", name, "");
+	add_asm_ksym_ref(buf, "__kstrtabns_", name, "");
 
 	buf_printf(buf, "\t.section \"___kflagstab+%s\", \"a\"\n", name);
 	buf_printf(buf, "__flags_%s:\n", name);
@@ -2201,11 +2207,13 @@ static unsigned int get_this_module_fields(const struct module *mod,
 		{ MOD_OFF_module_name, true, modname };
 	if (mod->has_init)
 		fields[nr_fields++] = (struct this_module_field)
-			{ MOD_OFF_module_init, false, MOD_FUNC_PREFIX "init_module" };
+			{ MOD_OFF_module_init, false,
+		          MOD_FUNC_PREFIX "init_module" MOD_FUNC_SUFFIX };
 #ifdef MOD_OFF_module_exit
 	if (mod->has_cleanup)
 		fields[nr_fields++] = (struct this_module_field)
-			{ MOD_OFF_module_exit, false, MOD_FUNC_PREFIX "cleanup_module" };
+			{ MOD_OFF_module_exit, false,
+		          MOD_FUNC_PREFIX "cleanup_module" MOD_FUNC_SUFFIX };
 #endif
 #ifdef MOD_OFF_module_arch_fixup_start
 	fields[nr_fields++] = (struct this_module_field)
